@@ -10,3 +10,49 @@
  * https://refactoring.guru/es/design-patterns/proxy
  *
  */
+
+import { COLORS } from '../helpers/colors.ts';
+
+class Player {
+  name: string;
+  level: number;
+  constructor(name: string, level: number) {
+    this.name = name;
+    this.level = level;
+  }
+}
+
+interface Room {
+  enter(player: Player): void;
+}
+
+class SecretRoom implements Room {
+  enter(player: Player): void {
+    console.log(`%cBienvenido ${player.name} a la sala secreta`, COLORS.blue);
+  }
+}
+
+class MagicPortal implements Room {
+  private secretRoom: SecretRoom;
+  constructor(room: SecretRoom) {
+    this.secretRoom = room;
+  }
+
+  enter(player: Player): void {
+    if (player.level > 10) {
+      this.secretRoom.enter(player);
+      return;
+    }
+    console.log(`%cLo siento ${player.name}, no puedes ingresar`, COLORS.red);
+  }
+}
+
+// Ejemplo de uso
+const player1 = new Player('Adrian', 5);
+const player2 = new Player('Lucia', 15);
+
+const secretRoom = new SecretRoom();
+const portal = new MagicPortal(secretRoom);
+
+portal.enter(player1); // No puede ingresar
+portal.enter(player2); // Puede ingresar

@@ -9,3 +9,65 @@
  *
  * https://refactoring.guru/es/design-patterns/bridge
  */
+
+import { COLORS } from '../helpers/colors.ts';
+
+interface Ability {
+  use(): void;
+}
+
+class SwordAttack implements Ability {
+  use(): void {
+    console.log('%cAtaca con una espada ferozmente', COLORS.blue);
+  }
+}
+class MagicSpeelAttack implements Ability {
+  use(): void {
+    console.log('%cAtaca con hechizo magico', COLORS.green);
+  }
+}
+class AxeAttack implements Ability {
+  use(): void {
+    console.log('%cAtaca con el acha', COLORS.red);
+  }
+}
+
+abstract class Character {
+  protected ability: Ability;
+
+  constructor(ability: Ability) {
+    this.ability = ability;
+  }
+
+  setAbility(ability: Ability): void {
+    this.ability = ability;
+  }
+
+  abstract performAbility(): void;
+}
+
+class Warrior extends Character {
+  override performAbility(): void {
+    console.log('El gerrero esta listo para luchar');
+    this.ability.use();
+  }
+}
+class Mage extends Character {
+  override performAbility(): void {
+    console.log('El mago prepara su magia');
+    this.ability.use();
+  }
+}
+
+function main() {
+  const warrior = new Warrior(new SwordAttack());
+  warrior.performAbility();
+
+  warrior.setAbility(new AxeAttack());
+  warrior.performAbility();
+
+  const mage = new Mage(new MagicSpeelAttack());
+  mage.performAbility();
+}
+
+main();

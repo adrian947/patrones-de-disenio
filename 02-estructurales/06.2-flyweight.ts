@@ -39,14 +39,13 @@ class BulletTypeFactory {
   private bulletTypes: Record<string, BulletType> = {};
 
   getBulletType(name: string, damage: number, color: string): BulletType {
-    // TODO: Implementar un método para obtener un tipo de bala
-    // Si no existe el tipo de bala, crearlo y guardarlo en la lista de tipos de bala
-    // Si existe el tipo de bala, devolverlo
+    const key = `${name}-${damage}-${color}`
 
-    // TODO: El key, debería de ser un identificador único para cada tipo de bala
-    // name-damage-color
-
-    throw new Error('Method not implemented.');
+    if (!this.bulletTypes[key]) {
+      console.log('Creando instancia de ' + key);
+      this.bulletTypes[key] = new BulletType(name, damage, color);
+    }
+    return this.bulletTypes[key];
   }
 }
 
@@ -93,7 +92,7 @@ class ShootingSystem {
     direction: number,
     type: string,
     damage: number,
-    color: string
+    color: string,
   ): void {
     const bulletType = this.factory.getBulletType(type, damage, color);
     const bullet = new Bullet(x, y, direction, bulletType);
@@ -116,12 +115,13 @@ function main() {
   shootingSystem.shoot(10, 20, 0, 'Pistola', 10, 'Gris');
   shootingSystem.shoot(15, 25, 90, 'Escopeta', 20, 'Rojo');
   shootingSystem.shoot(20, 30, 180, 'Rifle', 15, 'Verde');
+  shootingSystem.shoot(20, 30, 180, 'Rifle', 25, 'Verde');
   shootingSystem.shoot(10, 20, 45, 'Pistola', 10, 'Gris');
   shootingSystem.shoot(25, 35, 270, 'Escopeta', 20, 'Rojo');
 
   console.log(
     `Total de balas disparadas: %c${shootingSystem.getBulletCount()}\n`,
-    COLORS.yellow
+    COLORS.yellow,
   );
 }
 

@@ -1,122 +1,97 @@
-/**
- * ! Patrón decorador
- * Es un patrón de diseño estructural que permite añadir
- * funcionalidades a objetos, colocando estos objetos dentro de
- * objetos encapsuladores especiales que contienen estas funcionalidades.
- *
- * No confundirlo con los decoradores de TypeScript que son anotaciones.
- *
- * * Es útil cuando necesitas añadir funcionalidades a objetos
- *  * de manera dinámica y flexible.
- *
- * https://refactoring.guru/es/design-patterns/decorator
- */
-
-// 1. Interfaz Character
 interface Character {
-  getDescription(): string;
-  getStats(): { attack: number; defense: number };
+  descripcion(): string;
+  estadisticas(): { ataque: number; defensa: number };
 }
 
-// 2. Clase BasicCharacter
-// Representa un personaje básico sin accesorios
-// TODO: Implementar la interfaz Character
-class BasicCharacter {
-  // TODO: Implementar los métodos de la interfaz
-  // getDescription: return 'Personaje básico';
-  // TODO: Implementar los métodos de la interfaz
-  // getStats: return { attack: 10, defense: 10 };
+class BasicCharacter implements Character {
+  descripcion(): string {
+    return 'Personaje básico';
+  }
+  estadisticas(): { ataque: number; defensa: number } {
+    return { ataque: 10, defensa: 10 };
+  }
 }
 
-// 3. Clase Decoradora CharacterDecorator
-// Actúa como base para los decoradores específicos
 abstract class CharacterDecorator implements Character {
-  // Protected para que las clases hijas puedan acceder a la propiedad
-  // Private no permitiría que las clases hijas accedan a la propiedad
-  // TODO: Definir la propiedad protected character de tipo Character
+  protected character: Character;
 
-  // TODO: Definir el constructor que recibe un personaje de tipo Character
-
-  // TODO: Implementar los métodos de la interfaz Character, pero retornando
-  // la descripción y estadísticas del personaje decorado
-  getDescription(): string {
-    throw new Error('Method not implemented.');
+  constructor(character: Character) {
+    this.character = character;
   }
 
-  // TODO: Implementar los métodos de la interfaz Character
-  getStats(): { attack: number; defense: number } {
-    throw new Error('Method not implemented.');
+  descripcion(): string {
+    return this.character.descripcion();
+  }
+
+  estadisticas(): { ataque: number; defensa: number } {
+    return this.character.estadisticas();
   }
 }
 
-// 4. Decorador Concreto HelmetDecorator
-// Añade un casco que aumenta la defensa en +5
 class HelmetDecorator extends CharacterDecorator {
-  override getDescription(): string {
-    return this.character.getDescription() + '\n * con Casco';
+  override descripcion(): string {
+    return this.character.descripcion() + '\n * con Casco';
   }
 
-  override getStats(): { attack: number; defense: number } {
-    const stats = this.character.getStats();
-    return { attack: stats.attack, defense: stats.defense + 5 };
+  override estadisticas(): { ataque: number; defensa: number } {
+    const stats = this.character.estadisticas();
+    return { ataque: stats.ataque, defensa: stats.defensa + 5 };
   }
 }
 
-// 5. Decorador Concreto ShieldDecorator
-// Añade un escudo que aumenta la defensa en +10
 class ShieldDecorator extends CharacterDecorator {
-  override getDescription(): string {
-    return this.character.getDescription() + '\n * con Escudo';
+  override descripcion(): string {
+    return this.character.descripcion() + '\n * con Escudo';
   }
 
-  override getStats(): { attack: number; defense: number } {
-    const stats = this.character.getStats();
-    return { attack: stats.attack, defense: stats.defense + 10 };
+  override estadisticas(): { ataque: number; defensa: number } {
+    const stats = this.character.estadisticas();
+    return { ataque: stats.ataque, defensa: stats.defensa + 10 };
   }
 }
 
-// 6. Decorador Concreto SwordDecorator
-// Añade una espada que aumenta el ataque en +7
 class SwordDecorator extends CharacterDecorator {
-  override getDescription(): string {
-    return this.character.getDescription() + '\n * con Espada';
+  override descripcion(): string {
+    return this.character.descripcion() + '\n * con Espada';
   }
 
-  override getStats(): { attack: number; defense: number } {
-    const stats = this.character.getStats();
-    return { attack: stats.attack + 7, defense: stats.defense };
+  override estadisticas(): { ataque: number; defensa: number } {
+    const stats = this.character.estadisticas();
+    return { ataque: stats.ataque + 7, defensa: stats.defensa };
   }
 }
 
-// TODO: Crear un nuevo decorador que añada un anillo que aumenta el ataque en +3
-// class RingDecorator ...
+class RingDecorator extends CharacterDecorator {
+  override descripcion(): string {
+    return this.character.descripcion() + '\n * con Anillo';
+  }
 
-// 7. Código Cliente para Probar el Decorador
+  override estadisticas(): { ataque: number; defensa: number } {
+    const stats = this.character.estadisticas();
+    return { ataque: stats.ataque + 3, defensa: stats.defensa };
+  }
+}
 
 function main() {
-  // Crear un personaje básico
   let character: Character = new BasicCharacter();
-  console.log('\nPersonaje inicial:', character.getDescription());
-  console.log('Estadísticas:', character.getStats());
+  console.log('\nPersonaje inicial:', character.descripcion());
+  console.log('Estadísticas:', character.estadisticas());
 
-  // Añadir un casco al personaje
   character = new HelmetDecorator(character);
-  console.log('\nCon Casco:', character.getDescription());
-  console.log('Estadísticas:', character.getStats());
+  console.log('\nCon Casco:', character.descripcion());
+  console.log('Estadísticas:', character.estadisticas());
 
-  // Añadir un escudo al personaje
   character = new ShieldDecorator(character);
-  console.log('\nCon Escudo:', character.getDescription());
-  console.log('Estadísticas:', character.getStats());
+  console.log('\nCon Escudo:', character.descripcion());
+  console.log('Estadísticas:', character.estadisticas());
 
-  // Añadir una espada al personaje
   character = new SwordDecorator(character);
-  console.log('\nCon Espada:', character.getDescription());
-  console.log('Estadísticas:', character.getStats());
+  console.log('\nCon Espada:', character.descripcion());
+  console.log('Estadísticas:', character.estadisticas());
 
   character = new RingDecorator(character);
-  console.log('\nCon Anillo:', character.getDescription());
-  console.log('Estadísticas:', character.getStats());
+  console.log('\nCon Anillo:', character.descripcion());
+  console.log('Estadísticas:', character.estadisticas());
 
   console.log('\n\n');
 }

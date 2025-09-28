@@ -36,7 +36,7 @@ class MenuItem implements MenuComponent {
   showDetails(indent: string = ''): void {
     console.log(
       `${indent}- ${this.name}: %c$${this.price.toFixed(2)}`,
-      COLORS.green
+      COLORS.green,
     );
   }
 }
@@ -44,19 +44,27 @@ class MenuItem implements MenuComponent {
 // 3. Clase MenuCategory
 // Representa una categoría de menú que puede contener otros ítems o subcategorías.
 class MenuCategory implements MenuComponent {
-  // TODO: Crear dos propiedades privadas: name y items
-  // Name sting y items arreglo de MenuComponent
-  // Name es recibida en el constructor, items se inicializa como un arreglo vacío
+  private items: MenuComponent[] = [];
+  private name: string;
 
-  //TODO: Sobrecarga de operadores - Item puede ser MenuComponent o un arreglo de MenuComponent
-  add(item: unknown): void {
-    // TODO: Implementar la sobrecarga de operadores
-    throw new Error('Method not implemented.');
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  add(item: MenuComponent | MenuComponent[]): void {
+    if (Array.isArray(item)) {
+      item.forEach((i) => this.items.push(i));
+    } else {
+      this.items.push(item);
+    }
   }
 
   showDetails(indent: string = ''): void {
     console.log(`%c${indent}+ ${this.name}`, COLORS.blue);
-    // TODO: Implementar foreach
+
+    this.items.forEach((item) => {
+      item.showDetails(indent + ' ');
+    });
   }
 }
 

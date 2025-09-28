@@ -41,6 +41,15 @@ class PushNotificationChannel implements NotificationChannel {
 // Define la propiedad `channel` y el método `notify`
 
 abstract class Notification {
+  protected channel: NotificationChannel;
+
+  constructor(channel: NotificationChannel) {
+    this.channel = channel;
+  }
+
+  abstract notify(message: string): void;
+  abstract setChannel(channel: NotificationChannel): void;
+
   // TODO: Definir la propiedad `channel` de tipo NotificationChannel
   // TODO: Definir el constructor de la clase
   // TODO: Definir el método `notify` y `setChannel` (abstractos)
@@ -49,41 +58,29 @@ abstract class Notification {
 // 4. Clases Concretas de Notificaciones
 
 class AlertNotification extends Notification {
-  notify(message: string): void {
-    console.log('\n%cNotificación de Alerta:', COLORS.red);
-    // TODO: Enviar el mensaje a través del canal
-    throw new Error('Method not implemented.');
+  override notify(message: string): void {
+    this.channel.send(message);
   }
-
-  setChannel(channel: NotificationChannel): void {
-    // TODO: Asignar el canal a la propiedad `channel`
-    throw new Error('Method not implemented.');
+  override setChannel(channel: NotificationChannel): void {
+    this.channel = channel;
   }
 }
 
 class ReminderNotification extends Notification {
-  notify(message: string): void {
-    console.log('\n%cNotificación de Recordatorio:', COLORS.blue);
-    // TODO: Enviar el mensaje a través del canal
-    throw new Error('Method not implemented.');
+  override notify(message: string): void {
+    this.channel.send(message);
   }
-
-  setChannel(channel: NotificationChannel): void {
-    // TODO: Asignar el canal a la propiedad `channel`
-    throw new Error('Method not implemented.');
+  override setChannel(channel: NotificationChannel): void {
+    this.channel = channel;
   }
 }
 
 class PushNotification extends Notification {
   override notify(message: string): void {
-    console.log('\n%cNotificación de Push:', COLORS.green);
-    // TODO: Enviar el mensaje a través del canal
-    throw new Error('Method not implemented.');
+    this.channel.send(message);
   }
-
   override setChannel(channel: NotificationChannel): void {
-    // TODO: Asignar el canal a la propiedad `channel`
-    throw new Error('Method not implemented.');
+    this.channel = channel;
   }
 }
 
@@ -104,13 +101,13 @@ function main() {
   // Crear una notificación de recordatorio usando el canal de SMS
   const reminder = new ReminderNotification(new SMSChannel());
   reminder.notify(
-    'Recordatorio: Tu cita con el médico es mañana a las 10:00 a.m.'
+    'Recordatorio: Tu cita con el médico es mañana a las 10:00 a.m.',
   );
 
   // Cambiar el canal de recordatorio a correo electrónico y enviar nuevamente
   reminder.setChannel(new PushNotificationChannel());
   reminder.notify(
-    'Recordatorio: Tu cita con el médico es mañana a las 10:00 a.m.'
+    'Recordatorio: Tu cita con el médico es mañana a las 10:00 a.m.',
   );
 
   // Crear una notificación de push usando el canal de notificación push
